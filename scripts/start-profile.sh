@@ -77,7 +77,12 @@ case "$BACKEND" in
       exit 1
     fi
 
-    setsid jackd --realtime -d alsa -d "hw:${SOUND_DEVICE},${SOUND_STREAM:-0}" -r "$SAMPLE_RATE" -p "$FRAGMENT_SIZE" -n "$PERIODS" ${JACK_EXTRA_ARGS:-} >"$JACK_LOG" 2>&1 &
+    jack_realtime_arg="--realtime"
+    if [[ "${JACK_REALTIME:-yes}" == "no" ]]; then
+      jack_realtime_arg="--no-realtime"
+    fi
+
+    setsid jackd "$jack_realtime_arg" -d alsa -d "hw:${SOUND_DEVICE},${SOUND_STREAM:-0}" -r "$SAMPLE_RATE" -p "$FRAGMENT_SIZE" -n "$PERIODS" ${JACK_EXTRA_ARGS:-} >"$JACK_LOG" 2>&1 &
     echo $! > "$jack_pid_file"
     sleep 2
     jack_pid=$(read_pid_file "$jack_pid_file" || true)

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)https://opensource.com/article/18/7/open-hearing-aid-platform -->
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#" class="js" data-whatinput="mouse" data-whatintent="mouse"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style type="text/css">.truste_caIcon_display {display: inline !important;}</style><style type="text/css">@font-face {font-family: "Source Sans Pro";src: url(https://consent.trustarc.com/get?name=SourceSansPro-Regular.ttf) format("truetype"),url(https://consent.trustarc.com/get?name=SourceSansPro-Regular.woff) format("woff"),url(https://consent.trustarc.com/get?name=SourceSansPro-Regular.otf) format("opentype"),url(https://consent.trustarc.com/get?name=SourceSansPro-Regular.eot) format("embedded-opentype");}.truste_cursor_pointer {cursor: pointer;}.truste_border_none {border: none;}.truste_accessible_link {font-family: "Source Sans Pro", sans-serif;color: #1D4ED8;font-size: 14px;font-weight: 600;text-decoration: underline;}.truste_accessible_link:hover {color: #1D4ED8;text-decoration: none !important;}.truste_accessible_link:focus-visible {outline: none;border-radius: 4px;box-shadow: 0 0 0 1px #FFFFFF, 0 0 0 4px #3699F1;}</style><style type="text/css">.ta-display-none { display: none; }</style>
+    
+<meta name="description" content="Open source platform for improving hearing aids uses a BeagleBone Black for its next iteration.">
+<link rel="canonical" href="https://opensource.com/article/18/7/open-hearing-aid-platform">
+<link rel="image_src" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/BIZ_OpenInnovation.png">
+<meta name="author" content="Daniel James">
+<meta property="og:site_name" content="Opensource.com">
+<meta property="og:url" content="https://opensource.com/article/18/7/open-hearing-aid-platform">
+<meta property="og:title" content="Building hearing aids with a Linux-based open hardware board">
+<meta property="og:description" content="Open source platform for improving hearing aids uses a BeagleBone Black for its next iteration.">
+<meta property="og:image" content="https://opensource.com/sites/default/files/lead-images/BIZ_OpenInnovation.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@opensourceway">
+<meta name="twitter:description" content="Open source platform for improving hearing aids uses a BeagleBone Black for its next iteration.">
+<meta name="twitter:title" content="Building hearing aids with a Linux-based open hardware board">
+<meta name="twitter:creator" content="@">
+<meta name="twitter:image" content="https://opensource.com/sites/default/files/lead-images/BIZ_OpenInnovation.png">
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)">
+<meta name="MobileOptimized" content="width">
+<meta name="HandheldFriendly" content="true">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="https://opensource.com/themes/osdc/assets/img/favicons/favicon.ico" type="image/vnd.microsoft.icon">
+
+    <title>Building hearing aids with a Linux-based open hardware board | Opensource.com</title>
+    <link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/css_-1QpUaASMrWXjNK8cLxtZqhLgkZ48VBNSPx4DU0wAuQ.css">
+<link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/font-awesome.min.css">
+<link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/css_pwV-EcCwseDS_ZsbU4fuelxCUlfePETEO0FOdvVn9o8.css">
+<link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/css_VoFCR57K3bDFm1q6VI9lyC_QbA1Le-TwFIbKJmkXjKg.css">
+<link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/css2">
+<link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/css2(1)">
+<link rel="stylesheet" media="all" href="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/css_LdYFGLY4yno-Mg9yzhTjOUAxsL7THSG9U8GLP_rERRw.css">
+
+    <script type="text/javascript" id="www-widgetapi-script" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/www-widgetapi.js" async=""></script><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/cpx-reporter.js" type="module"></script>
+<script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/dpal.js"></script>
+
+    <script async="" data-debug="" data-domain="redhat2.com" id="trustarc" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/trustarc.js" type="text/javascript"></script>
+
+    <script type="module" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/pfe-modal.min.js"></script>
+  <script type="text/javascript" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/notice" id="truste_0.717150155212281"></script><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/RC43ec6a0e66084335bcf8716b5940960f-source.min.js" async=""></script><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/RC4e2916ed716e4a4ea70c94c769c5d8d9-source.min.js" async=""></script><style id="ta-display-style">/* */</style><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/RC4a3e3b8f8c994db6b20b1b2709eb68e3-source.min.js" async=""></script><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/rh.mktg.js"></script><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/RC4ad2cee6779c493e8bf936e253b754ef-source.min.js" async=""></script><script type="text/javascript" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/iframe_api"></script></head>
+  <body class="path-node page-node-type-article">
+        <a href="https://opensource.com/article/18/7/open-hearing-aid-platform#main-content" class="focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas="">
+    <div class="layout-container">
+
+  <header>
+      <div class="region region-messages">
+    <div data-drupal-messages-fallback="" class="hidden"></div>
+
+  </div>
+
+    
+<div class="region-top-bar">
+  <div class="region wrapper region-user-menu">
+    <div class="hamburger__container">
+        <div class="hamburger">
+            <button id="mobnav-btn" aria-label="Toggle main menu" class="button--plain toggle-menu"></button>
+            <div class="bar"></div>
+        </div>
+    </div>
+
+    <a href="https://www.redhat.com/en?intcmp=701600000011l7VAAQ" target="_blank" class="flex-center support-logo">
+        <img alt="Supported by Red Hat" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/l_supported-by-redhat-white.svg" title="Supported by Red Hat" width="125" height="56" class="support-logo__image">
+    </a>
+
+    
+    <nav role="navigation" aria-labelledby="block-useraccountmenu-menu" id="block-useraccountmenu" class="block block-menu navigation menu--account">
+            
+  <h2 class="visually-hidden" id="block-useraccountmenu-menu">User account menu</h2>
+  
+
+        
+    
+                    <ul class="account">
+    
+                            <li class="log-in account__item">
+        <a href="https://opensource.com/user/login?current=/article/18/7/open-hearing-aid-platform" class="account__link" data-drupal-link-system-path="user/login">Log in</a>
+                </li>
+                            <li class="rss account__item">
+        <a href="https://opensource.com/feed" title="RSS" class="account__link" data-drupal-link-system-path="rss.xml">RSS</a>
+                </li>
+            </ul>
+    
+
+
+  </nav>
+
+  </div>
+</div>
+
+      <div class="region region-header">
+    <div id="block-osdc-branding" class="block block-system block-system-branding-block">
+  
+    
+    <div class="branding">
+          <a href="https://opensource.com/" rel="home" aria-label="Opensource.com" class="branding__logo">
+        <img src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/logo.svg" alt="Home">
+      </a>
+        <a href="https://www.redhat.com/en?intcmp=701600000011l7VAAQ" target="_blank" class="branding__supported-by">
+      <img src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/l_supported-by-redhat-white.svg" width="125" height="56" class="branding__supported-by__image" alt="Supported by Red Hat">
+    </a>
+  </div>
+  <div class="branding__slogan"></div>
+</div>
+
+  </div>
+
+  </header>
+
+    <div class="region region-main-nav">
+    <nav role="navigation" aria-labelledby="block-mainnavigation-menu" id="block-mainnavigation" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-mainnavigation-menu">Main navigation</h2>
+  
+
+        
+    
+                    <ul class="main" id="main-menu">
+    
+                            <li class="main__item">
+        <a href="https://opensource.com/" class="main__link" data-drupal-link-system-path="&lt;front&gt;">Articles</a>
+                </li>
+                            <li class="main__item is-expanded"><span class="nav-arrow" tabindex="0"></span>
+        <a href="https://opensource.com/resources" class="main__link" data-drupal-link-system-path="node/17752">Resources</a>
+                        
+                    <ul class="main__submenu">
+    
+                            <li class="main__item is-expanded">
+        <a href="https://opensource.com/resources/what-open-source" class="main__link" data-drupal-link-system-path="node/17753">What is open source?</a>
+                        
+                    <ul class="main__submenu">
+    
+                            <li class="main__item">
+        <a href="https://opensource.com/open-source-way" class="main__link" data-drupal-link-system-path="node/17730">The open source way</a>
+                </li>
+            </ul>
+    
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/resources/projects-and-applications" class="main__link" data-drupal-link-system-path="node/17760">Projects and applications</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/resources/organizations" class="main__link" data-drupal-link-system-path="node/17763">Organizations</a>
+                </li>
+                            <li class="main__item is-expanded">
+        <a href="https://opensource.com/alternatives" class="main__link" data-drupal-link-system-path="node/30871">Open source alternatives</a>
+                        
+                    <ul class="main__submenu">
+    
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/adobe-acrobat" class="main__link" data-drupal-link-system-path="node/29486">Alternatives to Acrobat</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/autocad" class="main__link" data-drupal-link-system-path="node/29001">Alternatives to AutoCAD</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/dreamweaver" class="main__link" data-drupal-link-system-path="node/27646">Alternatives to Dreamweaver</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/gmail" class="main__link" data-drupal-link-system-path="node/22941">Alternatives to Gmail</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/matlab" class="main__link" data-drupal-link-system-path="node/29276">Alternatives to MATLAB</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/minecraft" class="main__link" data-drupal-link-system-path="node/22786">Alternatives to Minecraft</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/google-photos" class="main__link" data-drupal-link-system-path="node/27211">Alternatives to Google Photos</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/life/12/6/design-without-debt-five-tools-for-designers" class="main__link" data-drupal-link-system-path="node/16365">Alternatives to Photoshop</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/skype" class="main__link" data-drupal-link-system-path="node/45576">Alternatives to Skype</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/slack" class="main__link" data-drupal-link-system-path="node/23286">Alternatives to Slack</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives/trello" class="main__link" data-drupal-link-system-path="node/22546">Alternatives to Trello</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/alternatives" class="main__link" data-drupal-link-system-path="node/30871">More...</a>
+                </li>
+            </ul>
+    
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/resources/linux" class="main__link" data-drupal-link-system-path="node/19796">Linux</a>
+                </li>
+            </ul>
+    
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/downloads" class="main__link" data-drupal-link-system-path="downloads">Downloads</a>
+                </li>
+                            <li class="main__item">
+        <a href="https://opensource.com/faq" class="main__link" data-drupal-link-system-path="node/62466">Frequently Asked Questions</a>
+                </li>
+            <li id="search-container" class="search-container"><button id="toggle-search" aria-label="Toggle Search" class="button--plain toggle-search">
+        <i class="icon-search"></i>
+    </button><div class="views-exposed-form block block-views block-views-exposed-filter-blockacquia-search-page" data-drupal-selector="views-exposed-form-acquia-search-page" id="block-exposedformacquia-searchpage">
+  
+    
+      <form action="https://opensource.com/site-search" method="get" id="views-exposed-form-acquia-search-page" accept-charset="UTF-8">
+  <div class="form--inline clearfix">
+  <div class="js-form-item form-item js-form-type-textfield form-type-textfield js-form-item-search form-item-search">
+      <label for="edit-search">Search</label>
+        <input placeholder="Search" data-drupal-selector="edit-search" type="text" id="edit-search" name="search" value="" size="30" maxlength="128" class="form-text">
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions--4"><input data-drupal-selector="edit-submit-acquia-search" type="submit" id="edit-submit-acquia-search" value="Go" class="button js-form-submit form-submit">
+</div>
+
+</div>
+
+</form>
+
+  </div></li></ul>
+    
+
+
+  </nav>
+
+
+
+  </div>
+
+
+  <main>
+    <a id="main-content" tabindex="-1"></a>
+    <div class="wrapper wrapper--870">
+        <div class="region region-content">
+    <div id="block-osdc-page-title" class="block block-core block-page-title-block">
+  
+    
+      
+  <h1 class="published page-title">
+    <span class="field field--name-title field--type-string field--label-hidden">Building hearing aids with a Linux-based open hardware board</span>
+
+      </h1>
+
+
+  </div>
+<div id="block-mainpagecontent" class="block block-system block-system-main-block">
+  
+    
+      
+<article class="node node--type-article node--promoted node--view-mode-full">
+
+  
+  <div class="article__subhead">Open source platform for improving hearing aids uses a BeagleBone Black for its next iteration.</div>
+
+      <footer class="author__meta">
+      <div class="author__submitted">
+        <div class="author__list">
+          By 
+<article class="profile">
+            <a href="https://opensource.com/users/daniel-james" hreflang="en">Daniel James</a>
+      
+</article>
+ <span class="date-pipe">|</span>
+<article class="profile">
+            <a href="https://opensource.com/users/obbardc" hreflang="en">Christopher Obbard</a>
+      
+</article>
+
+        </div>
+        <div class="author__meta-date-container">
+                    <span class="author__meta-date">July 11, 2018</span>          <span class="author__date-pipe">|</span>
+          <a href="https://opensource.com/article/18/7/open-hearing-aid-platform#comments"><span class="author__comment-count">2 Comments </span></a>
+          <span class="author__date-pipe">|</span>
+          <pfe-readtime class="pf-global--FontSize--lg PFElement" for="#article_content" word-count="1001" wpm="228" template="%t min read" lang="en" pfelement="" type="content"><template shadowrootmode="open">
+<style>:host{font-size:1rem;font-size:var(--pfe-readtime--FontSize,var(--pf-global--FontSize--md,1rem))}:host([hidden]){display:none} /*# sourceMappingURL=pfe-readtime.min.css.map */</style>
+<span class="pfe-readtime__text">4 min read</span></template>%t min read</pfe-readtime>
+
+        </div>
+      </div>
+    </footer>
+    <div id="article_content" class="author__content">
+
+      <div class="layout layout--onecol">
+    <div class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-extra-field-blocknodearticlerate-rate-widget">
+  
+    
+      <div class="rate-widget thumbsup"><form class="node-article-46196-updown-rate-widget-0 vote-form" id="rate-widget-base-form" data-drupal-selector="node-article-46196-updown-rate-widget-0" action="https://opensource.com/article/18/7/open-hearing-aid-platform" method="post" accept-charset="UTF-8">
+    <div class="rate-widget-thumbs-up">
+    <div class="thumbsup-rating-wrapper rate-disabled" can-edit="false"><div class="form-item js-form-item form-type-radio js-form-type-radio form-item-value js-form-item-value form-disabled">
+  <label class="form-item js-form-item form-type-radio js-form-type-radio form-item-value js-form-item-value form-disabled rating-label thumbsup-rating-label thumbsup-rating-label-up vote-pending rate-thumbs-up-btn-up" style="cursor: default;"><input twig-suggestion="rating-input" class="rating-input thumbsup-rating-input form-radio" data-drupal-selector="edit-value-1" disabled="disabled" type="radio" id="edit-value-1" name="value" value="1">
+</label>
+  </div>
+</div><input data-drupal-selector="form-6pofrk4kkxu0apst-za67mazgg9xhk21fzj7hp7esp4" type="hidden" name="form_build_id" value="form-6pOFrk4KKXU0aPst_Za67mazgg9XhK21fzj7HP7esP4">
+<input data-drupal-selector="edit-node-article-46196-updown-rate-widget-0" type="hidden" name="form_id" value="node_article_46196_updown_rate_widget_0">
+<input class="thumbsup-rating-submit button button--primary js-form-submit form-submit" data-drupal-selector="edit-submit" data-disable-refocus="true" type="submit" id="edit-submit--2" name="op" value="Save" data-once="drupal-ajax">
+<div class="vote-result js-form-wrapper form-wrapper" data-drupal-selector="edit-result" id="edit-result"><div class="rate-widget-thumbs-up rate-score">
+            355 readers like this.    </div>
+</div>
+
+    <div class="rate-score"></div>
+  </div>
+
+
+</form>
+</div>
+
+  </div>
+<div class="block block-layout-builder block-extra-field-blocknodearticlecontent-moderation-control">
+  
+    
+      
+  </div>
+
+    </div>
+  </div>
+  <div class="layout layout--onecol">
+    <div class="layout__region layout__region--content">
+      <div class="block block-layout-builder block-field-blocknodearticlefield-lead-image">
+  
+    
+      
+            <div class="field field--name-field-lead-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-image media--view-mode-caption">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/BIZ_OpenInnovation.png" width="520" height="292" alt="Open innovation" title="Open innovation">
+
+</div>
+      
+   <div class="field field--name-field-caption field--type-text-long field--label-hidden caption field__item"><span class="caption__byline">Image by: </span><p>Opensource.com</p>
+</div>
+
+  </article>
+</div>
+      
+  </div>
+<div class="block block-layout-builder block-field-blocknodearticlebody">
+  
+    
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Since <a href="https://opensource.com/">Opensource.com</a> first published the story of the <a href="https://opensource.com/life/10/9/open-source-designing-next-generation-digital-hearing-aids">GNU/Linux hearing aid</a> research platform in 2010, there has been an explosion in the availability of miniature system boards, including the original BeagleBone in 2011 and the Raspberry Pi in 2012. These ARM processor devices built from cellphone chips differ from the embedded system reference boards of the past—not only by being far less expensive and more widely available—but also because they are powerful enough to run familiar GNU/Linux distributions and desktop applications.</p>
+<p>What took a laptop to accomplish in 2010 can now be achieved with a pocket-sized board costing a fraction as much. Because a hearing aid does not need a screen and a small ARM board's&nbsp;power consumption is far less than a typical laptop's, field trials can potentially run all day. Additionally, the system's lower weight is easier for the end user to wear.</p>
+<p>The <a href="https://www.openmha.org/" target="_blank">openMHA project</a>—from&nbsp;the <a href="https://www.uni-oldenburg.de/" target="_blank">Carl von Ossietzky Universität Oldenburg</a> in Germany,&nbsp;<a href="https://batandcat.com/" target="_blank">BatAndCat Sound Labs</a> in Palo Alto, California, and <a href="https://www.hoertech.de/" target="_blank">HörTech gGmbH</a>—is an open source platform for improving hearing aids using real-time audio signal processing. For the next iteration of the research platform, openMHA is using the US$ 55 <a href="https://beagleboard.org/black" target="_blank">BeagleBone Black</a> board with its 1GHz Cortex A8 CPU.</p>
+<p>The BeagleBone family of boards enjoys guaranteed long-term availability, thanks to its open hardware design that can be produced by anyone with the requisite knowledge. For example, BeagleBone hardware variations are available from community members including <a href="https://www.seeedstudio.com/" target="_blank">SeeedStudio</a> and <a href="https://www.sancloud.co.uk/" target="_blank">SanCloud</a>.</p>
+<p></p><article class="align-center media media--type-image media--view-mode-full" title="BeagleBone Black">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/1-beagleboneblack-600.jpg" width="600" height="451" alt="BeagleBone Black" title="BeagleBone Black">
+
+</div>
+      
+   <div class="field field--name-field-caption field--type-text-long field--label-hidden caption field__item"><span class="caption__byline">Image by: </span><p class="rtecenter"><sup>The BeagleBone Black is open hardware finding its way into research labs.</sup></p>
+</div>
+
+  </article>
+
+<p>Spatial filtering techniques, including <a href="https://en.wikipedia.org/wiki/Beamforming" target="_blank">beamforming</a> and <a href="https://en.wikipedia.org/wiki/Microphone_array" target="_blank">directional microphone arrays</a>, can suppress distracting noise, focusing audio amplification on the point in space where the hearing aid wearer is looking, rather than off to the side where a truck might be thundering past. These neat tricks can use two or three microphones per ear, yet typical sound cards for embedded devices support only one or two input channels in total.</p>
+<p>Fortunately, the <a href="https://en.wikipedia.org/wiki/McASP" target="_blank">McASP</a> communication peripheral in Texas Instruments chips offers multiple channels and support for the <a href="https://en.wikipedia.org/wiki/I%C2%B2S" target="_blank">I<sup>2</sup>S protocol</a>, originally devised by Philips for short digital audio interconnects inside CD players. This means an add-on "cape" board can hook directly into the BeagleBone's audio system without using USB or other external interfaces. The direct approach helps reduce the signal processing delay into the range where it is undetectable by the hearing aid wearer.</p>
+<p>The openMHA project uses an audio cape developed by the <a href="https://hearing4all.eu/EN/" target="_blank">Hearing4all</a> project, which combines three stereo codecs to provide up to six input channels. Like the BeagleBone, the Cape4all is open hardware with design files available on <a href="https://github.com/HoerTech-gGmbH/Cape4all" target="_blank">GitHub</a>.</p>
+<p>The Cape4all, <a href="https://lac.linuxaudio.org/2018/pages/event/35/" target="_blank">presented recently</a> at the Linux Audio Conference in Berlin, Germany, runs at a sample rate from 24kHz to 96Khz with as few as 12 samples per period, leading to internal latencies in the sub-millisecond range. With hearing enhancement algorithms running, the complete round-trip latency from a microphone to an earpiece has been measured at 3.6 milliseconds (at 48KHz sample rate with 16 samples per period). Using the speed of sound for comparison, this latency is similar to listening to someone just over four feet away without a hearing aid.</p>
+<p></p><article class="align-center media media--type-image media--view-mode-full" title="Cape4all ">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/2-beaglebone-wireless-with-cape4all-labelled-600.jpg" width="600" height="400" alt="Cape4all " title="Cape4all ">
+
+</div>
+      
+   <div class="field field--name-field-caption field--type-text-long field--label-hidden caption field__item"><span class="caption__byline">Image by: </span><p class="rtecenter"><sup>The Cape4all might be the first multi-microphone hearing aid on an open hardware platform.</sup></p>
+</div>
+
+  </article>
+
+<p>The next step for the openMHA project is to develop a <a href="https://en.wikipedia.org/wiki/Bluetooth_Low_Energy" target="_blank">Bluetooth Low Energy</a> module that will enable remote control of the research device from a smartphone and perhaps route&nbsp;phone calls and media playback to the hearing aid. Consumer hearing aids support Bluetooth, so the openMHA research platform must do so, too.</p>
+<p>Also, instructions for running a <a href="https://www.openmha.org/userproject/2017/12/21/openMHA-on-raspberry-pi.html" target="_blank">stereo hearing aid on the Raspberry Pi</a> were released by an openMHA user-project.</p>
+<p>As evidenced by the openMHA project, open source innovation has transformed digital hearing aid research from an esoteric branch of audiology into an accessible open science.</p>
+</div>
+      
+  </div>
+<div class="block block-layout-builder block-field-blocknodearticlefield-listicle-title">
+  
+    
+      
+            <div class="hidden field field--name-field-listicle-title field--type-string field--label-hidden field__item">What to read next</div>
+      
+  </div>
+<div class="block block-layout-builder block-field-blocknodearticlefield-tags">
+  
+    
+      
+  <div class="field field--name-field-tags field--type-entity-reference field--label-inline clearfix">
+    <div class="field__label">Tags</div>
+          <div class="field__items">
+              <div class="field__item"><a href="https://opensource.com/tags/hardware" hreflang="en">Hardware</a></div>
+          <div class="field__item"><a href="https://opensource.com/tags/science" hreflang="en">Science</a></div>
+              </div>
+      </div>
+
+  </div>
+<div class="views-element-container author-block block block-views block-views-blockauthor-info-author-info">
+  <div class="author-block__wrapper">
+  
+    
+      <div><div class="view view-author-info view-id-author_info view-display-id-author_info js-view-dom-id-6bbc6ec2fde1247b726b426c39a854f1b56676a913fe8953b9ee49b130ea7b33">
+  
+    
+      
+      <div class="view-content">
+          <div class="views-row"><div class="views-field views-field-field-display-name"><div class="field-content"><a href="https://opensource.com/users/daniel-james" hreflang="en">Daniel James</a></div></div><div class="views-field views-field-field-user-picture"><div class="field-content"><article class="media media--type-image media--view-mode-_50x150">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/daniel_0.jpg" width="150" height="150" alt="Daniel James" class="image-style-_50x150">
+
+
+</div>
+      
+  </article>
+</div></div><div class="views-field views-field-field-user-about"><span class="field-content">Daniel James is the director of 64 Studio Ltd, a company developing GNU/Linux products for OEMs and R&amp;D labs. He was one of the founders of the linuxaudio.org consortium, which promotes the use of GNU/Linux and Free Software in the professional audio field.</span></div><div class="views-field views-field-nothing"><span class="field-content"><a href="https://opensource.com/users/daniel-james">More about me</a></span></div></div>
+
+    </div>
+  
+      
+          </div>
+</div>
+
+    </div>
+</div>
+
+
+<div class="views-element-container author-block block block-views block-views-blockauthor-info-block-1">
+  <div class="author-block__wrapper plain">
+  
+    
+      <div><div class="view view-author-info view-id-author_info view-display-id-block_1 js-view-dom-id-32d60bc88a84e61237aa226a4cda9efa347d89d9d52975efd0e40d7d857786c1">
+  
+    
+      
+      <div class="view-content">
+          <div class="views-row"><div class="views-field views-field-field-display-name"><div class="field-content"><a href="https://opensource.com/users/obbardc" hreflang="en">Christopher Obbard</a></div></div><div class="views-field views-field-field-user-picture"><div class="field-content"><article class="media media--type-image media--view-mode-_50x150">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/1029590.jpg" width="150" height="150" alt="User profile image." class="image-style-_50x150">
+
+
+</div>
+      
+  </article>
+</div></div><div class="views-field views-field-field-user-about"><span class="field-content">Chief Engineer at 64 Studio Ltd. We specialize in Embedded Software for audio &amp; multimedia applications with a focus on Real-time Linux &amp; Debian.
+</span></div><div class="views-field views-field-nothing"><span class="field-content"><a href="https://opensource.com/users/obbardc">More about me</a></span></div></div>
+
+    </div>
+  
+      
+          </div>
+</div>
+
+    </div>
+</div>
+
+
+<div class="block block-layout-builder block-field-blocknodearticlefield-comments">
+  
+    
+      <section id="comments" class="field field--name-field-comments field--type-comment field--label-hidden comment-wrapper">
+  
+
+  <div class="comments__count">
+          <h2>2 Comments</h2>
+        <div class="login">These comments are closed.</div>
+  </div>
+
+    
+<article data-comment-user-id="0" id="comment-159031" class="comment js-comment by-anonymous by-viewer">
+    <mark class="hidden" data-comment-timestamp="1531757953"></mark>
+
+  <footer class="comment__meta">
+    <article class="media media--type-image media--view-mode-byline">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/osdc_default_avatar_1.png" width="100" height="100" alt="Avatar" title="Avatar" class="image-style-medium">
+
+
+</div>
+      
+  </article>
+
+    <div>
+      <div class="comment__submitted">
+        B. R. Bone | July 16, 2018
+        <div class="rate-widget thumbsup"><form class="comment-content-159031-updown-rate-widget-0 vote-form" id="rate-widget-base-form--2" data-drupal-selector="comment-content-159031-updown-rate-widget-0" action="https://opensource.com/article/18/7/open-hearing-aid-platform" method="post" accept-charset="UTF-8">
+    <div class="rate-widget-thumbs-up">
+    <div class="thumbsup-rating-wrapper rate-disabled" can-edit="false"><div class="form-item js-form-item form-type-radio js-form-type-radio form-item-value js-form-item-value form-disabled">
+  <label class="form-item js-form-item form-type-radio js-form-type-radio form-item-value js-form-item-value form-disabled rating-label thumbsup-rating-label thumbsup-rating-label-up vote-pending rate-thumbs-up-btn-up" style="cursor: default;"><input twig-suggestion="rating-input" class="rating-input thumbsup-rating-input form-radio" data-drupal-selector="edit-value-1-2" disabled="disabled" type="radio" id="edit-value-1--2" name="value" value="1">
+</label>
+  </div>
+</div><input data-drupal-selector="form-0ajyprxugysuztxcvqyopcnyfxwul3oyt-vpyp3dafi" type="hidden" name="form_build_id" value="form-0ajYpRxUGYSUZtxCvQyoPcNyfxwUL3Oyt_VPYp3dafI">
+<input data-drupal-selector="edit-comment-content-159031-updown-rate-widget-0" type="hidden" name="form_id" value="comment_content_159031_updown_rate_widget_0">
+<input class="thumbsup-rating-submit button button--primary js-form-submit form-submit" data-drupal-selector="edit-submit" data-disable-refocus="true" type="submit" id="edit-submit--4" name="op" value="Save" data-once="drupal-ajax">
+<div class="vote-result js-form-wrapper form-wrapper" data-drupal-selector="edit-result" id="edit-result--2"><div class="rate-widget-thumbs-up rate-score">
+            No readers like this yet.
+    </div>
+</div>
+
+    <div class="rate-score"></div>
+  </div>
+
+
+</form>
+</div>
+
+      </div>
+      <div class="content">
+        
+            <div class="clearfix text-formatted field field--name-comment-body field--type-text-long field--label-hidden field__item"><p>"...Also, instructions for running a stereo hearing aid on the Raspberry Pi were released by an openMHA user-project..."</p>
+<p>...and we're supposed to believe that the Raspberry Pi can compete with machines which essentially run machine code in order to achieve the high speeds needed for this type of processing? The RPi is NOT a high-speed machine; it has a high-speed CPU, bogged down by having to run under a high-level language of some sort; it can NOT run true assembly language.</p>
+</div>
+      
+      </div>
+    </div>
+        
+  </footer>
+
+</article>
+
+
+<div class="indented">  
+<article data-comment-user-id="12414" id="comment-188281" class="comment js-comment by-node-author">
+    <mark class="hidden" data-comment-timestamp="1574791318"></mark>
+
+  <footer class="comment__meta">
+    <article class="media media--type-image media--view-mode-byline">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/osdc_default_avatar_1.png" width="100" height="100" alt="Avatar" title="Avatar" class="image-style-medium">
+
+
+</div>
+      
+  </article>
+
+    <div>
+      <div class="comment__submitted">
+        <a href="https://opensource.com/users/daniel-james">Daniel James</a> | November 26, 2019
+        <div class="rate-widget thumbsup"><form class="comment-content-188281-updown-rate-widget-0 vote-form" id="rate-widget-base-form--3" data-drupal-selector="comment-content-188281-updown-rate-widget-0" action="https://opensource.com/article/18/7/open-hearing-aid-platform" method="post" accept-charset="UTF-8">
+    <div class="rate-widget-thumbs-up">
+    <div class="thumbsup-rating-wrapper rate-disabled" can-edit="false"><div class="form-item js-form-item form-type-radio js-form-type-radio form-item-value js-form-item-value form-disabled">
+  <label class="form-item js-form-item form-type-radio js-form-type-radio form-item-value js-form-item-value form-disabled rating-label thumbsup-rating-label thumbsup-rating-label-up vote-pending rate-thumbs-up-btn-up" style="cursor: default;"><input twig-suggestion="rating-input" class="rating-input thumbsup-rating-input form-radio" data-drupal-selector="edit-value-1-3" disabled="disabled" type="radio" id="edit-value-1--3" name="value" value="1">
+</label>
+  </div>
+</div><input data-drupal-selector="form-zyywftyv-abz3tljzuancry3aya020lm-7wfafrshog" type="hidden" name="form_build_id" value="form-zyYwFTYV_abZ3TLJzUanCry3AYa020LM-7wFaFrsHOg">
+<input data-drupal-selector="edit-comment-content-188281-updown-rate-widget-0" type="hidden" name="form_id" value="comment_content_188281_updown_rate_widget_0">
+<input class="thumbsup-rating-submit button button--primary js-form-submit form-submit" data-drupal-selector="edit-submit" data-disable-refocus="true" type="submit" id="edit-submit--6" name="op" value="Save" data-once="drupal-ajax">
+<div class="vote-result js-form-wrapper form-wrapper" data-drupal-selector="edit-result" id="edit-result--3"><div class="rate-widget-thumbs-up rate-score">
+            No readers like this yet.
+    </div>
+</div>
+
+    <div class="rate-score"></div>
+  </div>
+
+
+</form>
+</div>
+
+      </div>
+      <div class="content">
+        
+            <div class="clearfix text-formatted field field--name-comment-body field--type-text-long field--label-hidden field__item"><p>Hi, the I2S audio interface of the BeagleBone or Raspberry Pi can run with very low latency in full-duplex mode, even when using C or C++ plugins. The goal of the OpenMHA project is to evaluate portable code in field trials without premature optimisation. Please bear in mind that research devices like these don't need to be shrunk to the size of (or have the battery life of) commercially available hearing aids for end users.</p>
+</div>
+      
+      </div>
+    </div>
+              <p class="parent visually-hidden">In reply to <a href="https://opensource.com/article/18/7/open-hearing-aid-platform#comment-159031" class="permalink" rel="bookmark" hreflang="und">"...Also, instructions for</a> by <span>B. R. Bone (not verified)</span></p>
+    
+  </footer>
+
+</article>
+
+</div>
+  
+</section>
+
+  </div>
+<div class="views-element-container related-articles block block-views block-views-blockrelated-articles-related-articles">
+  
+      <h2 class="related-articles__title">Related Content</h2>
+    
+      <div><div class="view view-related-articles view-id-related_articles view-display-id-related_articles js-view-dom-id-4e2f1e739f2d4c700a3ba8bb4950417279cc0bba9bd84d14208c075a35ec41f5">
+  
+    
+      
+      <div class="view-content">
+          <div class="views-row"><div class="views-field views-field-field-lead-image"><div class="field-content">       <a href="https://opensource.com/article/23/4/raspberry-pi-projects-influxdb" hreflang="en"><img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/open_source_beer.jpg" width="222" height="125" alt="Open source beer" title="Beer brings people together: Obama, homebrewers, and online communities" class="image-style-_22x125">
+
+</a>
+   </div></div><div class="views-field views-field-title"><span class="field-content"><a href="https://opensource.com/article/23/4/raspberry-pi-projects-influxdb" hreflang="en">5 Raspberry Pi projects to do with this open source data tool</a></span></div></div>
+    <div class="views-row"><div class="views-field views-field-field-lead-image"><div class="field-content">       <a href="https://opensource.com/article/23/3/refurbish-old-computer-linux" hreflang="en"><img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/puzzle_computer_solve_fix_tool.png" width="222" height="125" alt="Puzzle pieces coming together to form a computer screen" title="Puzzle pieces coming together to form a computer screen" class="image-style-_22x125">
+
+</a>
+   </div></div><div class="views-field views-field-title"><span class="field-content"><a href="https://opensource.com/article/23/3/refurbish-old-computer-linux" hreflang="en">8 steps to refurbish an old computer with Linux</a></span></div></div>
+    <div class="views-row"><div class="views-field views-field-field-lead-image"><div class="field-content">       <a href="https://opensource.com/article/23/3/open-source-circular-one-handed-keyboard" hreflang="en"><img loading="lazy" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/emoji-keyboard.jpg" width="222" height="125" alt="Emoji keyboard" title="Emoji keyboard" class="image-style-_22x125">
+
+</a>
+   </div></div><div class="views-field views-field-title"><span class="field-content"><a href="https://opensource.com/article/23/3/open-source-circular-one-handed-keyboard" hreflang="en">Open source reimagines the traditional keyboard</a></span></div></div>
+
+    </div>
+  
+          </div>
+</div>
+
+  </div>
+
+<div class="block block-layout-builder block-field-blocknodearticlefield-default-license">
+  
+    
+      
+            <div class="field field--name-field-default-license field--type-list-string field--label-hidden field__item"><a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+        <img alt="Creative Commons License" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/cc-by-sa-4.png" title="This work is licensed under a Creative Commons Attribution-Share Alike 4.0 International License."></a>This work is licensed under a Creative Commons Attribution-Share Alike 4.0 International License.</div>
+      
+  </div>
+
+    </div>
+  </div>
+
+  </div>
+</article>
+
+
+
+
+  </div>
+
+  </div>
+
+    </div>
+  </main>
+
+      <footer class="global_footer">
+      <div class="wrapper">
+          <div class="region region-left-footer">
+    <div id="block-aboutthissitefooter" class="block block-block-content block-block-content1d00183d-1f84-4ed3-9367-c632014cd322">
+  
+      <h2>About This Site</h2>
+    
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>The opinions expressed on this website are those of each author, not of the author's employer or of Red Hat.</p>
+<p><a href="https://opensource.com/">Opensource.com</a> aspires to publish all content under a <a href="https://creativecommons.org/licenses/">Creative Commons license</a> but may not be able to do so in all cases. You are responsible for ensuring that you have the necessary permission to reuse any work on this site. Red Hat and the Red Hat logo are trademarks of Red Hat, LLC, registered in the United States and other countries.</p>
+<p>A note on advertising: Opensource.com does not sell advertising on the site or in any of its newsletters.</p>
+</div>
+      
+  </div>
+
+  </div>
+
+          <div class="region region-right-footer">
+    <div id="block-sitebranding" class="block block-system block-system-branding-block">
+  
+    
+    <div class="branding">
+          <a href="https://opensource.com/" rel="home" aria-label="" class="branding__logo">
+        <img src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/logo.svg" alt="Home">
+      </a>
+      </div>
+</div>
+
+  </div>
+
+          <div class="region region-copyright">
+    <div id="block-copyrightfooter" class="block block-block-content block-block-contentc0a744a4-2740-4f8a-a693-ee8d7cb5ff86">
+  
+    
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Copyright ©<span id="copyright-year">2026</span> Red Hat, LLC</p>
+</div>
+      
+  </div>
+<nav role="navigation" aria-labelledby="block-legal-menu" id="block-legal" class="block block-menu navigation menu--legal">
+            
+  <h2 class="visually-hidden" id="block-legal-menu">Legal</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="https://opensource.com/privacy-policy" data-drupal-link-system-path="node/17705">Privacy Policy</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://opensource.com/legal" data-drupal-link-system-path="legal">Terms of use</a>
+              </li>
+                <li class="menu-item">
+        <span id="teconsent" consent="undefined" class="ta-show ta-display-inline"><script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/v1.7-402" async="async" crossorigin="" importance="high"></script><a role="link" id="icon-id08976780623416466" tabindex="0" lang="en" aria-haspopup="dialog" aria-label="Cookie Preferences, opens a dedicated popup modal window" class="truste_cursor_pointer">Cookie preferences</a></span>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+      </div>
+      <div id="consent_blackbar" lang="en" style="display: block;">
+            <style>
+                .ta-hide {
+                    visibility: hidden !important;
+                    opacity: 0 !important;
+                    transition: opacity 300ms ease-in, visibility 0s ease-in 300ms;
+                }
+                .ta-display-hide {
+                    display: none !important;
+                }
+                .ta-show {
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+            </style>
+            <style>    @font-face {        font-family: "RedHatDisplayBold";        src: url(https://consent.trustarc.com/get?name=RedHatDisplay-Bold.ttf) format("truetype");    }    @font-face {        font-family: "RedHatDisplayMedium";        src: url(https://consent.trustarc.com/get?name=RedHatDisplay-Medium.ttf) format("truetype");    }    @font-face {        font-family: "RedHatTextRegular";        src: url(https://consent.trustarc.com/get?name=RedHatText-Regular.ttf) format("truetype");    }#consent_blackbar{    display:none;  }    #truste-consent-track {        background-color: #FFF;        max-width: 412px;        border-top: 2px solid #2B9AF3;        box-shadow: 0px 5px 15px rgb(0 0 0 / 20%);        position: fixed;        bottom: 32px;        left: 32px;        right: 32px;        z-index: 99999;    }    .truste-banner {        margin: 0 auto;        padding: 16px;    }    .truste-messageColumn {        font-family: RedHatTextRegular;        font-size: 14px;        color: #000;        margin: 0;        line-height: 21px;        padding: 0 0 8px 32px;        position: relative;        margin-block-end: 0.83em;    }    .truste-buttonsColumn {        display: flex;        justify-content: center;        gap: 1em;    }    .truste-buttonsColumn button {        background: #0066CC !important;        border: 1px solid #0066CC !important;        color: #ffffff !important;        padding: 5px 10px !important;        text-transform: lowercase !important;    }    .truste-buttonsColumn button:first-letter {        text-transform: uppercase !important;    }    .truste-buttonsColumn button:hover {        background: #004080 !important;        border: 1px solid #004080 !important;    }    .hidedesktop {        display: none;        font-family: RedHatTextRegular;        font-size: 14px;        cursor: pointer;        color: #00559c;        text-decoration: none;    }    .truste-cookie-link {        font-family: RedHatTextRegular;        cursor: pointer;        color: #0066CC;        text-decoration: none;    }    .truste-cookie-link:hover {        color: #004080;        text-decoration: underline;    }    .truste-url-banner-link {        font-family: RedHatTextRegular;        cursor: pointer;        color: #0066CC;        text-decoration: none;    }    .truste-url-banner-link:hover {        color: #004080;        text-decoration: underline;    }    .truste-messageColumn a:visited {        color: purple;    }    .truste-info-icon {        width: 18px;        position: absolute;        left: 0;        top: 1px;    }    h2.truste-title {        color: #002952 !important;        font-family: RedHatDisplayMedium !important;        display: block;        padding-bottom: 8px !important;        font-weight: 600 !important;        font-size: 14px !important;    }    img.truste-info-icon {        filter: invert(44%) sepia(82%) saturate(679%) hue-rotate(171deg) brightness(104%) contrast(91%);    }    button#truste-consent-close {        background: none !important;        border: none !important;        cursor: pointer;        padding: 8px;        margin: 0;        position: absolute;        right: 16px;        top: 11px;    }    button#truste-consent-close img {        filter: invert(45%) sepia(8%) saturate(284%) hue-rotate(173deg) brightness(92%) contrast(89%);        width: 10px;    }    /* MEDIA QUERIES */    @media screen and (max-width: 768px) {        #truste-consent-track {            max-width: 314px;            left: 24px;            right: 24px;            bottom: 24px;        }    }    @media screen and (max-width: 404px) {        #truste-consent-track {            max-width: 100%;        }    }    @media screen and (max-width: 420px) {        .hidedesktop {            display: inline;            font-size: 14px;            cursor: pointer;            color: #00559c;            text-decoration: none;        }    }    @media screen and (min-width: 421px) and (max-width: 856px) {        .hidedesktop {            display: inline;            font-size: 14px;            cursor: pointer;            color: #00559c;            text-decoration: none;        }    }</style><div id="truste-consent-track" style="display:block;" class="ta-display-block ta-hide ta-display-hide">    <div id="truste-consent-content" class="truste-banner" style="overflow: hidden; max-width: 1200px; max-height:auto;">        <div id="truste-consent-text" class="truste-messageColumn"><img class="truste-info-icon" alt="" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/get">            <h2 class="truste-title">How we use cookies</h2>We use cookies on our websites to deliver our online services. Details about how we use cookies and how you may disable them are set out in our&nbsp;<a href="http://www.redhat.com/en/about/privacy-policy#cookies" target="_blank" class="truste-cookie-link">Privacy Statement</a>. By using this website you agree to our use of cookies.        </div>        <div id="truste-consent-buttons" class="truste-buttonsColumn">            <button id="truste-consent-close" type="button" class="truste-button1"><img alt="Close" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/get(1)"></button>            <button id="truste-consent-button" type="button">Accept All</button>            <button id="truste-show-consent2" type="button" onclick="truste.eu.clickListener(2)">More Options</button>        </div>    </div></div></div>
+
+    </footer>
+    </div>
+  </div>
+
+    <cpx-reporter event="User Detected" auto="" evt="eddl-user-detected"><script type="data">{"loggedIn":false}</script>
+</cpx-reporter>
+<cpx-reporter auto="" event="Page Load Completed" evt="eddl-page-load-completed"></cpx-reporter>
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/46196","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJxVUVtyxCAMuxCEI2Uc8Aa6BlMM2aanr_PYafsRRhJCJsITiOxuAUHjL5xKwNIxvHlGEVhR3rxwUK8uUlKt2N0fPMW0RtKvf6ifc9YkF9qoQNNN7bLbLeELmxoa6riOrej-x-fAtk8PbvnaKYqA0jeaAB0Idmxzxq54db5-zQ0rNz08a3LlotlGTTz6HJJ43jTNqeyZTMaQwD0SqX3yUHviYliCdzB65GYXYv_8pxyTLuG-uFxsJV6ALlyZbtSQQDuznvV39CKnKAjNR3O43iUc2FIqTzFND7hRNu5oI1LVQk7pZXsceZFRTYs6O-A2gxa09-TFBU351Y9i5rMZd0-2qWO2npJ_6hPKLkqv5z1KF3euU-YwCH8Ag_PFyw","theme":"osdc","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/article\/18\/7\/open-hearing-aid-platform?ajax_form=1":true,"\/site-search":true},"ajax":{"edit-submit--6":{"disable-refocus":true,"callback":"::ajaxSubmit","event":"click","wrapper":"rate-widget-base-form--3","progress":{"type":null},"url":"\/article\/18\/7\/open-hearing-aid-platform?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Save"}},"edit-submit--4":{"disable-refocus":true,"callback":"::ajaxSubmit","event":"click","wrapper":"rate-widget-base-form--2","progress":{"type":null},"url":"\/article\/18\/7\/open-hearing-aid-platform?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Save"}},"edit-submit--2":{"disable-refocus":true,"callback":"::ajaxSubmit","event":"click","wrapper":"rate-widget-base-form","progress":{"type":null},"url":"\/article\/18\/7\/open-hearing-aid-platform?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Save"}}},"user":{"uid":0,"permissionsHash":"bc13164d8931f8d14b743e3c22c9159308b51a70c1eafe240ce98221f01ff908"}}</script>
+<script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/js_Wlv6wa8kL6PCkC1orXiTY8r2QgMkdPttdi_yc1ADois.js"></script>
+<script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/pfe-readtime.min.js" type="module"></script>
+<script src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/js_1iq4NLQ-hqHdXTq7H1u5V5e5_FLPqt3wDRjw2y_2tk4.js"></script>
+
+  
+
+<script>_satellite["_runScript1"](function(event, target, Promise) {
+// _sdi helper functions
+window._sdi = window._sdi || {};
+window._sdi.util = window._sdi.util || {};
+window._sdi.sanitizeUntrusted = window._sdi.util.sanitizeUntrusted = function(s) {
+var str = "";
+if (typeof s == "string") {
+  //str = s.replace(/[;'<\/>=\)\(]/gm, '!'); removed parenthesis
+  str = s.replace(/[;'<\/>=]/gm, '!');
+} else if (typeof s == "number" || typeof s == "boolean") {
+  str = s;
+}
+return str;
+};
+
+window._sdi.getHostname = window._sdi.util.getHostname = function(href) {
+  var l = document.createElement("a");
+  l.href = href;
+  return l.hostname;
+};
+
+window._sdi.redactEmail = window._sdi.util.redactEmail = function(value) {
+  return value.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,6}/gi,'email_address_redacted');
+};
+window._sdi.redactJsessionId = window._sdi.util.redactJsessionId = function(value) {
+  if (value.indexOf(';jsessionid') > -1) {
+    var valueArr = value.split(';jsessionid');
+    return valueArr[0];
+  } else {
+    return value;
+  }
+};
+
+// function to check if current date is after a target date
+// will return true if the argument passed in is in the future
+// argument should be in string format such as "January 01, 2016 00:00:00" 
+window._sdi.futureDateCheck = window._sdi.util.futureDateCheck = function(futureDateString) {
+return (new Date() <= new Date(futureDateString));
+};
+
+// function to append a query parameter to a link
+window._sdi.appendQuery = window._sdi.util.appendQuery = function(linkHref, queryParameter, queryValue) {
+var link = linkHref || '';
+var encodedParam = encodeURIComponent(queryParameter);
+var encodedValue = encodeURIComponent(queryValue);
+// determine if the link already has the query parameter present
+// if so don't do anything
+var linkParts = [];
+var linkConcat = (link.indexOf('?') > -1) ? '&' : '?';
+if (link.indexOf(encodedParam) > -1) {
+  // queryParameter is already in link, do nothing
+  return link;
+} else if (link.indexOf('#') > -1) {
+  linkParts = link.split('#');
+  linkParts[0] = linkParts[0] + linkConcat + encodedParam + '=' + encodedValue;
+  link = linkParts.join('');
+} else {
+  link = link + linkConcat + encodedParam + '=' + encodedValue;
+}
+return link;
+};
+
+//send custom browser event function
+if (typeof window.sendCustomEvent !== 'function') {
+window.sendCustomEvent = function(evt) {
+  if (document.createEvent && document.body.dispatchEvent) {
+    var event = document.createEvent('Event');
+    event.initEvent(evt, true, true); //can bubble, and is cancellable
+    document.body.dispatchEvent(event);
+  } else if (window.CustomEvent && document.body.dispatchEvent) {
+    var event = new CustomEvent(evt, {
+      bubbles: true,
+      cancelable: true
+    });
+    document.body.dispatchEvent(event);
+  }
+};
+}
+
+//define _sdi.addImage
+if (typeof window._sdi.addImage !== 'function') {
+  window._sdi.addImage = function(src) {
+    var img = new Image();
+    img.src = src;
+  };
+}
+
+// begin _rhTarget helper functions
+window._rhTarget = window.rhTarget || {};
+window._rhTarget.util = window._rhTarget.util || {};
+// properly format digitalData array to searchable strings
+window._rhTarget.util.arrayToString = (arr) => {
+  return arr !== undefined ? `'` + arr.join(`', '`) + `'` : '';
+}
+// end _rhTarget helper functions
+
+
+// code to check for markup present in the sat_internalCampaign cookie
+// deletes the cookie if markup is present
+/*
+var internalCampCookie = window._sdi.util.getCookie('sat_internalCampaign');
+if (/<[a-z][\s\S]*>/i.test(internalCampCookie) === true) {
+window._sdi.util.removeCookie('sat_internalCampaign');
+}
+window._sdi.split = new Function("l", "d",
+"var i,x=0,a=new Array;while(l){i=l.indexOf(d);i=i>-1?i:l.length;a[x++]=l.substring(0,i);l=l.substring(i+d.length);}return a"
+);
+*/
+// end _sdi helper functions
+});</script><script>_satellite["_runScript2"](function(event, target, Promise) {
+// set the alloy version to object so when the network call goes out it can be included.  
+// Had to do this for timing since it is a promise
+if (typeof alloy !== "undefined") {
+window.alloy("getLibraryInfo").then(result=>{
+ window.alloy.customLibraryInfo = {};
+ window.alloy.customLibraryInfo.version = result.libraryInfo.version;
+ window.alloy.customLibraryInfo.edgeConfigId = result.libraryInfo.configs.datastreamId;
+});
+
+  //console.log(" ran alloy set-----------", window.alloy.customLibraryInfo)
+}
+});</script><script>_satellite["_runScript3"](function(event, target, Promise) {
+/*
+ * Helper Functions
+ */ 
+
+// check if 404 page
+var navigationData = window.performance.getEntriesByType('navigation')[0].responseStatus;
+//console.log("TEST navigationData.responseStatus", navigationData.responseStatus);
+
+// create pagename from url
+function pageNameFromURL() {
+    var pathArr = window.location.pathname.split('/');
+    var pathComp = [];
+    for (var i = 1; i < pathArr.length; i++) {
+        if (pathArr[i] !== '') {
+            pathComp.push(pathArr[i]);
+        }
+    }
+//if error page, include 404 in page name
+    if (navigationData === 404) {
+        pathComp.unshift(404)
+    }
+    var pageName = pathComp.join('|');
+    if (pageName === '') {
+        pageName = 'homepage';
+    }
+    return _satellite.getVar("Page | siteNameFallBack") + '|' + pageName;
+}
+// get section needed from url
+function pageURLSection(sectionName) {
+    let section = "";
+    const pathArr = window.location.pathname.split('/');
+    switch (sectionName) {
+        case "pageCategory":
+            section = pathArr[1] || "";
+            break;
+        case "subsection":
+            section = pathArr[2] || "";
+            break;
+        case "subsection2":
+            section = pathArr[3] || "";
+            break;
+        case "subsection3":
+            section = pathArr[4] || "";
+            break;
+        default:
+            section = "";
+    }
+    
+    return section;
+}
+// get query param params.offer_id
+const params = new Proxy(new URLSearchParams(window.location.search), {
+    get: (searchParams, prop) => searchParams.get(prop),
+  });
+//  USER ID / LOGIN STATUS LOGIC (Cookie Fallback)
+const USER_ID_KEY = 'rh_user_id';
+function getCookie(name) {
+    const nameEQ = name + "="; 
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') {
+            c = c.substring(1, c.length);
+        }
+        if (c.indexOf(nameEQ) === 0) {
+            return c.substring(nameEQ.length, c.length);
+        }
+    }
+    return null;
+}
+
+// Attempt to get the user ID from localStorage first.
+let userID = localStorage.getItem(USER_ID_KEY) ?? "";
+
+// COOKIE FALLBACK & SYNCHRONIZATION: If no ID is found, check cookies and save to localStorage.
+if (!userID) {
+    const userIDFromCookie = getCookie(USER_ID_KEY);
+    
+    if (userIDFromCookie) {
+        // ID found in cookie. Synchronize by saving to localStorage.
+        userID = userIDFromCookie;
+        localStorage.setItem(USER_ID_KEY, userIDFromCookie);
+    }
+}
+
+// Set Launch Enriched
+const launchEnriched = {};
+function setLaunchEnriched(eventName) {
+  if (eventName != "Error Message Presented"){ 
+    launchEnriched.useCase = launchEnriched.useCase || [];
+    launchEnriched.useCase.push(eventName+":EDDL Shim");
+    return launchEnriched;
+  } else {
+    launchEnriched.useCase = [];
+    launchEnriched.useCase.push(eventName+":EDDL Shim");
+    return launchEnriched;
+  }
+}
+
+//Determine Final Status 
+const loggedInStatus = (userID && userID !== 'null') ? "true" : "false";
+
+/*
+ * Start push DL
+ */ 
+window.appEventData = window.appEventData || [];
+appEventData.push({
+'event': 'Page Load Started',
+    "page": {
+        "pageCategory": pageURLSection("pageCategory"),
+        "pageName": pageNameFromURL(),
+        "siteName": _satellite.getVar("Page | siteNameFallBack"),
+        "pageTitle": window.document.title,
+        "pageType": "", 
+        "pageSubType": "",
+        "pageStatus": "",
+        "siteExperience": screen.width<768?"mobile":(screen.width<1024?"tablet":"desktop"), 
+        "siteLanguage": "en", //initialState.locale.language
+        "subsection": pageURLSection("subsection"),
+        "subsection2": pageURLSection("subsection2"),
+        "subsection3": pageURLSection("subsection3"),
+        "cms": "",
+        "blogAuthor": "",
+        "contentID": "",
+        "contentType": "", 
+        "contentPublishDate": "",
+        "destinationURL": window.location.href,
+        "gated": "false", 
+        "offerID": params.offer_id
+        },
+    "launchEnriched": setLaunchEnriched("Page Load Started")
+});
+// User Detected
+appEventData.push({
+    "event": "User Detected",
+    "user": {
+        "ebsAccountNumber": "",
+        "hashedEmail": "",
+        "lastLoginDate": "",
+        "loggedIn": loggedInStatus,
+        "organizationID": "",
+        "socialAccountsLinked": "",
+        "ssoClientID": "",
+        "userID": userID,
+    },
+    "launchEnriched": setLaunchEnriched("User Detected")
+});
+
+// Page Load Completed
+appEventData.push({
+    'event': 'Page Load Completed',
+    "launchEnriched": setLaunchEnriched("Page Load Completed")
+  });
+
+// Error Message Presented
+if (navigationData === 404) {
+    setTimeout(() => {
+      appEventData.push({
+        "event": "Error Message Presented",
+        "error": {
+          "errorCode": "404",
+          "errorType": "Page not found"
+        },
+        "launchEnriched": setLaunchEnriched("Error Message Presented")
+      });
+    }, 1000)
+  }
+});</script><div id="drupal-live-announce" class="visually-hidden" aria-live="polite" aria-busy="false"></div><script>_satellite["_runScript4"](function(event, target, Promise) {
+if("yes"!==_satellite.getVar("scrollTrackingFired")&&0!==location.pathname.indexOf("/forms/")){var h=document.documentElement,b=document.body,st="scrollTop",sh="scrollHeight",percent=Math.floor((h[st]||b[st])/((h[sh]||b[sh])-h.clientHeight)*100);console.log("percent",percent),console.log("cookie exists:",_satellite.cookie.get("sat_ppv")),_satellite.cookie.set("sat_ppv",percent,{samesite:"lax",secure:!0,domain:_satellite.getVar("Page | cookieDomain | [Global-X]")}),document.addEventListener("scroll",(()=>{var e=document.documentElement,t=document.body,o="scrollTop",l="scrollHeight",s=Math.floor((e[o]||t[o])/((e[l]||t[l])-e.clientHeight)*100);return s>_satellite.cookie.get("sat_ppv")&&(_satellite.cookie.set("sat_ppv",s,{samesite:"lax",secure:!0,domain:_satellite.getVar("Page | cookieDomain | [Global-X]")}),_satellite.setVar("scrollTrackingFired","yes")),!0}))}
+});</script><script>_satellite["_runScript5"](function(event, target, Promise) {
+function addDataMapFromActions(e,t){return t&&t.dataMap&&(e=new Map([...e,...t.dataMap])),e}function extractAnalyticAttributesFromEvent(e){const t=new Map;for(const a of e.composedPath().reverse())if(a.hasAttributes?.())for(const i of a.attributes){if(isAnalyticsEntry(i.name)){let e=lowercaseFirst(i.name.replace("data-analytics-",""));e=normalizeKey(e),setKeyValueToMap(t,e,i.value)}if("data-analytics-data-map"===i.name){const[a,n]=i.value.split(":")??[];if(a===e.type){const a=n.split(",");for(let[i,n]of a.map((e=>e.split("="))))n?t.set(i,n):t.set(i,e[i])}}}return t}function normalizeKey(e){return Object.prototype.hasOwnProperty.call(ATTRIBUTES__MAP,e)&&("region"!==e&&_satellite.logger.warn("Data analytics "+e+" attribute is incorrect. Please review the spec and fix."),e=ATTRIBUTES__MAP[e]),e}function setKeyValueToMap(e,t,a){return e.has(t)?e.set(t,`${e.get(t)}|${a}`):e.set(t,a),e}function messagePreQueue(e,t){let a=!0;return(e.type===EVENTS.EXPAND_REQUEST&&!1===e.expanded||e.type===EVENTS.TOGGLE&&!0!==e.target?.open)&&(a=!1),{...t,track:a}}function mergeSourceToMapFromQueue(e,t,a,i){if(a&&i){const n=e.get(i);n&&(e.set(i,{...n,...t,attributes:new Map([...n.attributes,...t.attributes]),clicked:t.clicked||n.clicked}),e.delete(a))}}const EVENTS=Object.freeze({TOGGLE:"toggle",EXPAND_REQUEST:"expand-request",PFE_NAV_EXPAND:"pfe-navigation:expanded-item",PFE_NAV_COLLAPSE:"pfe-navigation:collapsed-item",PFE_ACCORDION_CHANGE:"pfe-accordion:change",PFE_TABS_SHOWN:"pfe-tabs:shown-tab",RH_TAB_EXPAND:"tab-expand"});class MessageEvent extends Event{constructor(e){super("message"),this.detail={...this.detail,...e}}}class AnalyticsManager extends EventTarget{constructor(){super(),this._actions=new Map,this._messageQueue=new Map,this._listners=new Set,this._eventListenerHandler=this.eventListenerHandler.bind(this),this.registerEventListener("click"),this.scanEventMaps()}scanEventMaps(){for(const e of document.querySelectorAll("[data-analytics-event-map]")){const[t]=e.getAttribute("data-analytics-event-map")?.split?.(":")??[];t&&this.registerEventListener(t)}}registerEventListener(e,t={},a=document){this._listners.has(e)||(a.addEventListener(e,this._eventListenerHandler),this._actions.set(e,t),this._listners.add(e))}eventListenerHandler(e){const t=findRootElement(e);if(!t)return;if(this._messageQueue.has(e.type))return;let a=new Map;a=addDataMapFromActions(a,this._actions.get(e.type)),a=new Map([...a,...extractAnalyticAttributesFromEvent(e)]),a=addAttributes(t,a),a=determineToggleAttributes(e,a);let i={type:e.type,tagName:e.target.tagName,attributes:a,rootElement:t,eventDetail:"object"==typeof e.detail&&null!==e.detail?e.detail:{},track:!1!==this._actions.get(e.type).track,clicked:"click"===e.type||"toggle"===e.type};const n=messagePreQueue(e,i);this._messageQueue.set(e.type,n),requestAnimationFrame((()=>{if(this._messageQueue.size>0){const t=new Map(this._messageQueue);this._messageQueue=new Map;for(const[e,a]of t){const[e,i]=a.attributes?.get?.("data-analytics-event-map")?.split(":")??[];mergeSourceToMapFromQueue(t,a,e,i)}for(const[a,i]of t){const a=e.type,n=this._actions?.get?.(e.type)?.merge;mergeSourceToMapFromQueue(t,i,a,n)}for(let[e,a]of t)this.dispatchEvent(new MessageEvent({...a,eventMapped:!0}))}}))}}const analyticsManager=new AnalyticsManager;analyticsManager.registerEventListener(EVENTS.PFE_NAV_EXPAND,{merge:"click",dataMap:new Map([["event","Mega Menu Expanded"]])}),analyticsManager.registerEventListener(EVENTS.PFE_NAV_COLLAPSE,{merge:"click",dataMap:new Map([["event","Mega Menu Collapsed"]]),track:!1}),analyticsManager.registerEventListener(EVENTS.EXPAND_REQUEST,{merge:"click",dataMap:new Map([["event","Mega Menu Expanded"]])}),analyticsManager.registerEventListener(EVENTS.TOGGLE,{merge:"click",dataMap:new Map([])});const tabActions={merge:"click",dataMap:new Map([["event","Tab Link Clicked"],["isTab",!0]])};analyticsManager.registerEventListener(EVENTS.PFE_ACCORDION_CHANGE,tabActions),analyticsManager.registerEventListener(EVENTS.PFE_TABS_SHOWN,tabActions),analyticsManager.addEventListener("message",(e=>{if(e instanceof MessageEvent){const{eventMapped:a}=e.detail;if(a){const{attributes:a,rootElement:i,track:n,clicked:s}=e.detail;if(!1===n||!1===s||"false"===a.get("track-by-analytics-manager"))return;var t=buildDataObject(i,a);if(t.linkInfo.regions?.includes("content-listing-search-results"))return;pushEvent(t)}}}));var dataLayerName="appEventData",reservedAttributes=["event"],downloadExtensions=["doc","docx","eps","epub","jpg","png","svg","xls","ppt","pptx","pdf","xlsx","tab","csv","zip","txt","vsd","vxd","xml","js","css","rar","exe","wma","mov","avi","wmv","mp3","wav","m4v","mpg","ogg","rm","ram","swf","flv","jar","iso","dmg","msi","pkg","rpm","vfd","z01","z02","tar","gz","ova","ovf","qcow2","img","bz2","epub","vhd","sh","yml","asc"];const determineToggleAttributes=function(e,t){return"toggle"===e.type&&"RH-NAVIGATION-PRIMARY-ITEM"===e.target.tagName&&(t.set("event","Mega Menu Expanded"),t.set("text",e.target?.querySelector("span")?.innerText)),t};var addAttributes=function(e,t){let a=!1,i=[];if(("Tab Link Clicked"!==t.get("event")||!t.has("tabHref"))&&(isTab(e)||t.get("isTab"))){a=!0,t.set("event","Tab Link Clicked");let n=e.getAttribute("href")||getLinkText(e)||"";n=n.trim(),t.set("tabHref",n),i.push("isTab")}return!t.has("isJavascript")&&isJavascript(e)&&(a=!0,t.set("isJavascript",!0),i.push("isJavascript")),t.has("isDownload")&&t.has("fileName")||!isDownload(e)||(a=!0,t.set("isDownload",!0).set("fileName",e.href.split("/").pop()),i.push("isDownload")),t.has("isCrossPropertyDomain")&&t.has("linkTypeName")||!isCrossPropertyDomain(e)||(a=!0,t.set("isCrossPropertyDomain",!0).set("linkTypeName","cross property link"),i.push("isCrossPropertyDomain")),t.has("isCta")&&t.has("linkTypeName")||!isCta(e)||(a=!0,t.set("isCta",!0).set("linkTypeName","cta link"),i.push("isCta")),!t.has("isFooter")&&isFooter(e)&&(a=!0,t.set("isFooter",!0),i.push("isFooter")),!t.has("isInternalCampaign")&&isInternalCampaign(e)&&(a=!0,t.set("isInternalCampaign",!0),i.push("isInternalCampaign")),!t.has("isPromoSection")&&isPromoSection(e)&&(a=!0,t.set("isPromoSection",!0),i.push("isPromoSection")),t.has("isExitLink")&&t.has("linkTypeName")||!isExitLink(e)||(a=!0,t.set("isExitLink",!0).set("linkTypeName","exit link"),i.push("isExitLink")),t.has("isSocial")&&!t.has("linkTypeName")||!isSocial(e)||(a=!0,t.set("isSocial",!0).set("linkTypeName","social link"),i.push("isSocial")),t.set("targetHost",getHostName(e.href)).set("internalCampaign",_sdiToolkit.reactor.queryString.parse(e.search).icid||_sdiToolkit.reactor.queryString.parse(e.search).intcmp||""),!0===a&&(console.debug("Attributes are set via DOM parsing. Please use the analytics map to declare analytics data."),console.debug("Attributes set via DOM parsing:",i)),t},getLinkText=function(e){return redactEmail(e.getAttribute("data-analytics-text")||e.getAttribute("sObjectId")||e.getAttribute("s-object-id")||e.getAttribute("sObjectID")||e.getAttribute("data-s-object-id")||e.innerText&&""!==e.innerText.trim()&&e.innerText.trim()||e.textContent&&""!==e.textContent.trim()&&e.textContent.trim()||e.querySelector("[alt]")&&e.querySelector("[alt]").getAttribute("alt")||e.querySelector("[title]")&&e.querySelector("[title]").getAttribute("title")||e.getAttribute("aria-label")||e.href||"")},getRegions=function(e,t){if(t=t||[],!e)return t;var a=e.closest("[data-analytics-region]");return a?(t.push(a.dataset.analyticsRegion),t=getRegions(a.parentElement,t)):t},removeReservedAttributes=function(e){return reservedAttributes.forEach((function(t){e.delete(t)})),e},attributesMapToArray=function(e){const t=[];return e.forEach(((e,a)=>t[a]=e)),t},redactEmail=function(e){return e.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,6}/gi,"email_address_redacted")},buildDataObject=function(e,t,a){return a=a||getRegions(e),{event:buildEventName(e,t,a),linkInfo:Object.assign({href:e.href??e.getAttribute("href"),regions:a.constructor===Array?a.reverse().join("|"):a,text:getLinkText(e)},attributesMapToArray(removeReservedAttributes(t)))}},buildEventName=function(e,t){return t.has("event")?t.get("event"):"Master Link Clicked"},findRootElement=function(e){var t;if(Object.values([EVENTS.PFE_NAV_EXPAND,EVENTS.PFE_NAV_COLLAPSE,EVENTS.PFE_ACCORDION_CHANGE]).includes(e.type))t=e.detail.toggle;else if(e.type===EVENTS.TOGGLE&&"RH-NAVIGATION-PRIMARY-ITEM"===e.target.tagName)t=e.target;else if(e.type===EVENTS.EXPAND_REQUEST)t=e.toggle;else if(e.type===EVENTS.PFE_TABS_SHOWN){const a=e.target.closest("pfe-content-set");if("PFE-CONTENT-SET"===e.target.tagName){const i=e.detail.tab.querySelector("slot");t=a.getSlot(i.getAttribute("name"))[0]}}else"PFE-TAB"===e.target.tagName||"RH-TAB"===e.target.tagName||"RH-CTA"===e.target.tagName?t=e.target:"click"===e.type&&"PFE-CONTENT-SET"===e.target.tagName?t=e.target.shadowRoot.activeElement:void 0!==e.target&&(t=e.target.closest('a, button, [data-analytics-event], [role="button"]'));return t||e.composedPath().find((e=>"A"===e.tagName||"BUTTON"===e.tagName||"PF-BUTTON"===e.tagName||"function"==typeof e.hasAttribute&&e.hasAttribute("data-analytics-event")))},isJavascript=function(e){return new RegExp("^javascript:","i").test(e.href)},isDownload=function(e){return new RegExp("(\\.)(("+downloadExtensions.join("|")+")$|("+downloadExtensions.join("|")+")\\?)","i").test(e.href)},isExitLink=function(e){return!!e.href&&!new RegExp(_satellite.getVar("Page | exitExclusionArray | [Global-X]").join("|"),"i").test(e.href)},isSocial=function(e){var t=new RegExp(_satellite.getVar("Page | socialDomainList | [Global-X]").join("$|")+"$","i"),a=getHostName(e.href);return t.test(a)},isCrossPropertyDomain=function(e){return document.location.hostname!==getHostName(e.href)&&"access.cdn.redhat.com"!==getHostName(e.href)&&new RegExp(_satellite.getVar("Page | redHatDomains | [Global-X]").join("|"),"i").test(getHostName(e.href))},isCta=function(e){var t=["pfe-cta a",".cta-primary",".account-register-link","a.rh-cta-link","p.cta-group a","[data-ux-cta-type*='video-play']","div.ux-cta a.ux-cta-link:not([data-ux-cta-type*='video-play'])","a.rh-promo-cta-link","[data-rh-cta-type='primary']","[data-ux-cta-type='primary']","rh-cta","rh-cta a"];for(let a=0;a<t.length;a++)if(e.matches(t[a])||null!==e.closest(t[a]))return!0},isTab=function(e){return e.classList.contains('[data-toggle="tab"]')||e.classList.contains("pfe-accordion-header")||e.classList.contains('[role="tab"]')||e.classList.contains("ux-vtab-nav-link")||e.classList.contains("ux-tile-nav-link")||e.classList.contains("btn-brick")||e.classList.contains("ux-htab-nav-link")||e.classList.contains("ux-horizontal-tab-nav-link")||e.classList.contains("ux-oss-hub-filter-type-text")||e.classList.contains("ux-htabb-nav-link")||"tab"===e.getAttribute("data-toggle")||"PFE-ACCORDION-HEADER"===e.tagName||"tab"===e.getAttribute("role")||"RH-TAB"===e.tagName},isFooter=function(e){let t=e.closest("footer");return void 0!==t&&null!=t},isInternalCampaign=function(e){let t;return(void 0!==_sdiToolkit.reactor.queryString.parse(e.search).icid&&""!==_sdiToolkit.reactor.queryString.parse(e.search).icid||void 0!==_sdiToolkit.reactor.queryString.parse(e.search).intcmp&&""!==_sdiToolkit.reactor.queryString.parse(e.search).intcmp)&&(t=e.getAttribute("role")||"",_satellite.logger.log("isInternalCampaign: linkRole:",t),"tab"!==t||void 0)},isPromoSection=function(e){let t=e.closest("div.band-hero");return void 0!==t&&null!=t},getHostName=function(e){let t=document.createElement("a");return t.href=e,t.hostname},pushEvent=function(e){window.appEventData=window.appEventData||[],console.info("Pushing to the dataLayer",e);var t=window[dataLayerName];Array.isArray(t)&&t.push(e)};const isAnalyticsEntry=e=>e.startsWith("data-analytics-"),lowercaseFirst=e=>`${e.charAt(0).toLowerCase()}${e.slice(1)}`,ATTRIBUTES__MAP={filename:"fileName",internalcampaign:"internalCampaign",isdownload:"isDownload",iscrosspropertydomain:"isCrossPropertyDomain",istab:"isTab",linktype:"linkType",linktypename:"linkTypeName",region:"regions"};
+});</script><iframe name="Adobe Alloy" style="display: none; width: 0px; height: 0px;" src="./Building hearing aids with a Linux-based open hardware board _ Opensource.com_files/saved_resource.html"></iframe><script>_satellite["_runScript6"](function(event, target, Promise) {
+if("yes"!=_satellite.getVar("rhMarketingLoaded")){var campaignScript=document.createElement("script");campaignScript.src="https://static.redhat.com/libs/@redhat/marketing/latest/rh.mktg.js",document.head.appendChild(campaignScript),_satellite.setVar("rhMarketingLoaded","yes"),_satellite.logger.info(" Loaded marketingJS from Page Load Started")}
+});</script><script>_satellite["_runScript7"](function(event, target, Promise) {
+console.log("--------alloy.xdmState: "),console.log(JSON.stringify(alloy.xdmState));
+});</script></body></html>

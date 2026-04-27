@@ -1,0 +1,15 @@
+[Unit]
+Description=openMHA wrapper profile %i
+After=sound.target network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/openMHA-App
+ExecStart=/bin/bash /opt/openMHA-App/scripts/start-profile.sh %i --foreground
+ExecStop=/bin/bash /opt/openMHA-App/scripts/stop-profile.sh %i
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+

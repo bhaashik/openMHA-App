@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build an easily usable prototype wrapper around openMHA for low-latency hearing-aid processing on small Linux boards. The first target is Raspberry Pi because the local `hearingaid-prototype` project already provides a stereo Pi setup. BeagleBone Black with Cape4all should follow as the multichannel, lower-latency research-grade setup. Android is intentionally out of scope for this phase and should be treated as a later sub-project.
+Build an easily usable prototype wrapper around openMHA for low-latency hearing-aid processing on small Linux boards. The first target is Raspberry Pi because the local `hearingaid-prototype` project already provides a stereo Pi setup. BeagleBone Black with Cape4all is the best documented multichannel openMHA research path, but Cape4all is not currently available locally, so the practical post-Raspberry-Pi hardware path should also consider class-compliant multichannel USB audio interfaces or other ALSA-supported multichannel capes. Android is intentionally out of scope for this phase and should be treated as a later sub-project.
 
 This plan is based on the local references in `references/`, the local `openMHA/` source tree, and the local `hearingaid-prototype/` tree.
 
@@ -12,7 +12,7 @@ openMHA is the core runtime and plugin host. It is configured through text confi
 
 The Raspberry Pi prototype path is represented by `hearingaid-prototype/`. It uses Raspberry Pi 3, a low-latency Audio Injector style sound card, JACK, openMHA, GNU Octave tools, helper JACK clients, WiFi/SSH, optional Bluetooth remote control, and shell scripts to start the live system.
 
-The BeagleBone path is represented by the Cape4all references and the openMHA PHL example. Cape4all is a BeagleBone Black multichannel audio cape with six physical inputs and four to six outputs. It exposes regular ALSA devices through its driver, has integrated microphone preamps, and is designed for lower and more stable latency than USB audio.
+The BeagleBone path is represented by the Cape4all references and the openMHA PHL example. Cape4all is a BeagleBone Black multichannel audio cape with six physical inputs and four to six outputs. It exposes regular ALSA devices through its driver, has integrated microphone preamps, and is designed for lower and more stable latency than USB audio. If Cape4all cannot be sourced, BeagleBone should not be assumed superior to Raspberry Pi; the attached audio interface becomes the deciding factor.
 
 Calibration is not optional for meaningful hearing-aid testing. openMHA assumes physical units internally; the `transducers` plugin is the calibration boundary for input/output peak levels and FIR correction filters. Accurate calibration needs measurement hardware, a quiet environment, and conservative output limits.
 
@@ -33,6 +33,28 @@ The wrapper should:
 The wrapper should not initially implement DSP itself. openMHA already supplies the runtime and algorithms; the wrapper should make setup, startup, control, and testing repeatable.
 
 ## Hardware Profiles
+
+## Raspberry Pi vs BeagleBone Capability Positioning
+
+The Raspberry Pi and BeagleBone/Cape4all targets should not be treated as identical hardware versions of the same product.
+
+The Raspberry Pi profile is the first usability prototype. It is suitable for validating the wrapper, web frontend, safe startup, live audio loop, mute/live controls, identity/compression switching, audiogram entry, gain-table fitting, recording/playback tests, and manual hearing-aid workflow. Its main constraints are the selected USB or I2S audio interface, available channel count, practical latency, and feedback stability.
+
+The BeagleBone Black plus Cape4all profile is the more research-grade multichannel platform when Cape4all hardware is available. It is better suited for controlled calibration, lower and more stable latency, multichannel microphone input, beamforming or spatial-processing experiments, and closer reproduction of the published Cape4all/openMHA workflows.
+
+Most openMHA software features are shared because both platforms run Linux and openMHA. The functional difference is primarily the audio hardware profile: Raspberry Pi will normally be stereo and easier to use; BeagleBone/Cape4all can expose more physical channels and a more hearing-aid-focused audio path.
+
+| Area | Raspberry Pi | BeagleBone Black + Cape4all |
+| --- | --- | --- |
+| Primary role | First usable prototype | Research-grade multichannel platform |
+| Audio hardware | USB or I2S sound card | Dedicated Cape4all audio cape |
+| Typical channels | 2 input / 2 output | More physical input/output channels |
+| Latency | Hardware-dependent; good enough for usability testing if tuned | Designed for lower and more stable latency |
+| Calibration | Possible, but depends heavily on headset and sound card | Better suited for controlled calibrated setups |
+| Wrapper/frontend | Same wrapper and frontend should control it | Same wrapper and frontend should control it |
+| Advanced algorithms | Limited by stereo hardware and CPU budget | Better target for beamforming/spatial processing |
+
+Practical decision: validate the same user-facing workflow on Raspberry Pi first. Move serious multichannel, calibration, and beamforming work to BeagleBone/Cape4all only if suitable multichannel hardware is available. If Cape4all remains unavailable, test Raspberry Pi with a known-good multichannel USB audio interface before investing in a new BeagleBone profile.
 
 ### Raspberry Pi Profile
 
@@ -73,7 +95,7 @@ Current Pi defaults from the prototype:
 
 ### BeagleBone Black Profile
 
-Initial target hardware:
+Ideal target hardware:
 
 - BeagleBone Black.
 - Cape4all audio cape when available.
@@ -86,6 +108,15 @@ Initial software:
 - Cape4all ALSA driver/device-tree support.
 - JACK if using the Cape4all paper flow, or direct ALSA if using the PHL example profile.
 - Real-time tuned system image or low-latency configuration.
+
+Non-Cape4all alternative:
+
+- Do not use BeagleBone alone for this prototype.
+- Select an ALSA-visible full-duplex audio interface first.
+- Minimum useful channel target: 4 input / 2 output.
+- Better target: 4 input / 4 output.
+- Ideal target: 6 input / 4 output or more.
+- Validate raw ALSA capture/playback before openMHA.
 
 Starting point:
 
@@ -256,7 +287,7 @@ If users need non-technical operation, add a web UI and systemd service after th
 ## Open Questions
 
 - Which Raspberry Pi model and exact sound card will be used first?
-- Is Cape4all hardware already available, or should BeagleBone support target another audio cape?
+- Since Cape4all is not locally available, which ALSA-supported multichannel USB interface or cape should be evaluated next?
 - Will the first prototype use real hearing-aid receivers/microphones or safer headphones/microphones for bring-up?
 - What calibration equipment is available?
 - Is the intended first control surface SSH/CLI, local web UI, Bluetooth remote, or all three?

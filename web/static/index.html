@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>openMHA Wrapper</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Raspberry Pi Prototype</p>
+          <h1>openMHA control surface</h1>
+          <p class="lede">Safe startup, live mode control, audiogram capture, and first-stage hearing-aid fitting workflow.</p>
+        </div>
+        <div class="status-card">
+          <span id="connection-dot" class="dot"></span>
+          <div>
+            <strong id="status-summary">Checking status...</strong>
+            <p id="status-detail">Profile raspberry-pi</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel controls">
+          <h2>Runtime</h2>
+          <label>
+            Profile
+            <input id="profile" value="raspberry-pi">
+          </label>
+          <div class="button-row">
+            <button data-action="start">Start</button>
+            <button data-action="stop" class="secondary">Stop</button>
+            <button data-action="restart" class="secondary">Restart</button>
+          </div>
+          <pre id="runtime-output"></pre>
+        </article>
+
+        <article class="panel">
+          <h2>Listening Mode</h2>
+          <p class="muted">Always start muted. Enable live processing only after routing and output level are confirmed.</p>
+          <div class="mode-grid">
+            <button data-mode="muted" class="danger">Muted</button>
+            <button data-mode="compression">Compression</button>
+            <button data-mode="identity" class="secondary">Identity</button>
+          </div>
+          <button id="query-mode" class="link-button">Read current mode</button>
+          <pre id="mode-output"></pre>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Audiogram And Fitting</h2>
+            <p class="muted">Enter measured thresholds in dB HL or provisional values. This saves the fitting record now; gain-table upload is the next integration step.</p>
+          </div>
+          <button id="save-audiogram">Save Audiogram</button>
+        </div>
+        <div class="audiogram">
+          <div class="freq header">Frequency</div>
+          <div class="ear header">Left</div>
+          <div class="ear header">Right</div>
+        </div>
+        <div id="audiogram-grid" class="audiogram"></div>
+        <label class="notes">
+          Notes
+          <textarea id="notes" rows="4" placeholder="Headset, sound card, calibration status, manual observations"></textarea>
+        </label>
+        <pre id="audiogram-output"></pre>
+      </section>
+
+      <section class="panel roadmap">
+        <h2>Next Controls To Wire</h2>
+        <ul>
+          <li>Hearing test tones/noise with safe level limits.</li>
+          <li>Generate and upload dynamic-compression gain tables from the audiogram.</li>
+          <li>Record/playback test sessions with notes and device metadata.</li>
+          <li>Bluetooth streaming and AI/noise modules after the Pi profile is stable.</li>
+        </ul>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
